@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Task Manager - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="circle"></div>
+
+<header class="top-bar">
+  <h1 class="logo">Smart Task Manager</h1>
+  <div class="user-info">
+    <span id="userEmailDisplay"></span>
+    <button id="darkModeToggle">🌙</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+
+
+  <main class="dashboard">
+    <section class="task-controls">
+      <input id="searchInput" placeholder="Search tasks..." />
+      <select id="filterSelect">
+        <option value="all">All</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+      </select>
+    </section>
+
+    <section class="add-task">
+      <input id="taskInput" placeholder="Enter new task..." />
+      <button id="addBtn">Add Task</button>
+    </section>
+
+    <section class="task-list-section">
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="stars.js"></script>
+  <script src="tasks.js"></script>
+</body>
+</html>

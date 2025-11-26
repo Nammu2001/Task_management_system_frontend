@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Manager - Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="circle"></div>
+
+  <div class="login-container">
+    <h1 class="app-title">Smart Task Manager Web Application</h1>
+    <h2>Sign Up</h2>
+    <form id="registerForm">
+      <div class="input-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" required />
+      </div>
+      <div class="input-group">
+        <label for="regPassword">Create Password</label>
+        <input type="password" id="regPassword" required />
+      </div>
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required />
+      </div>
+      <button type="submit">Register</button>
+      <div class="signup">
+        Already have an account? <a href="index.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="stars.js"></script>
+<script>
+  const regForm = document.getElementById("registerForm");
+
+  regForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    try {
+      const response = await fetch("http://localhost:9090/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      if (response.ok) {
+        const data = await response.json(); // { id, email }
+        alert("Registration successful, please login.");
+        window.location.href = "index.html";
+      } else {
+        const text = await response.text();
+        alert("Registration failed: " + text);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Cannot connect to backend. Try again later.");
+    }
+  });
+</script>
+
+
+</body>
+</html>

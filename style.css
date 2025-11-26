@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #050517 0%, #000 100%);
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Animated starry background */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Circular animated ring */
+.circle {
+  position: absolute;
+  width: 520px; /* enlarged ring */
+  height: 520px;
+  border-radius: 50%;
+  border: 8px solid transparent;
+  border-top: 8px solid #00ffff;
+  border-right: 8px solid #00ffff;
+  animation: rotate 6s linear infinite;
+  filter: drop-shadow(0 0 12px #00ffff);
+  z-index: 1;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Inner glowing ring effect */
+.circle::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border-radius: 50%;
+  border: 6px dashed rgba(0, 255, 255, 0.3);
+  animation: rotateReverse 10s linear infinite;
+}
+
+@keyframes rotateReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Login / Register Container */
+.login-container {
+  position: relative;
+  z-index: 2;
+  width: 350px;
+  padding: 60px 40px;
+  background: rgba(0, 0, 20, 0.65);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+.app-title {
+  font-size: 1.2rem;
+  color: #00ffff;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 2rem;
+  color: #00ffff;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: #99f6ff;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #00ffff;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: #66ffff;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  color: #fff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00ffff, #0066ff);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+  transition: 0.4s;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #0066ff, #00ffff);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+.signup {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.signup a {
+  color: #00ffff;
+  text-decoration: none;
+}
+
+.signup a:hover {
+  color: #fff;
+}
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 20% 20%, #0b0f1a, #000);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 15, 30, 0.8);
+  padding: 12px 30px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #00d4ff;
+  text-shadow: 0 0 6px #00d4ff;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info span {
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+button {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #0077ff, #00d4ff);
+  color: white;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px #00d4ff;
+}
+
+.dashboard {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.task-controls, .add-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-controls input, 
+.add-task input, 
+.task-controls select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+
+.task-item:hover {
+  background: rgba(0, 212, 255, 0.15);
+}
+
+.task-item span.title {
+  flex: 1;
+  margin-left: 10px;
+  font-size: 1rem;
+}
+
+.task-item span.done {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-item small {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-left: 12px;
+}
+
+.task-item button {
+  margin-left: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.dark {
+  background: radial-gradient(circle at 20% 20%, #050505, #000);
+}
+/* --- Background layers fix --- */
+.stars,
+.circle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;             /* make sure background stays behind everything */
+  pointer-events: none;   /* prevents clicking interference */
+}
+
+/* --- Main app layer --- */
+header,
+.dashboard,
+.login-container,
+main {
+  position: relative;
+  z-index: 2;             /* above background */
+}
+
+/* optional: a subtle overlay to add depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
